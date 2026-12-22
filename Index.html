@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Parcel #06 — Six Months</title>
+  <title>Parcel #06M — Six Months</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,400&family=Pinyon+Script&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
@@ -310,36 +310,54 @@
     }
 
     .receipt-paper {
-      background: #fffdf9;
-      padding: 26px 22px 28px;
+      background: #fdfbf6;
+      padding: 28px 22px 30px;
       font-family: 'Space Mono', monospace;
-      font-size: 11.5px;
-      color: #22251f;
+      font-size: 11px;
+      color: #242921;
       position: relative;
+      overflow: hidden;
       clip-path: polygon(
-        0% 0%, 4% 1.2%, 8% 0%, 12% 1.2%, 16% 0%, 20% 1.2%, 24% 0%, 28% 1.2%,
-        32% 0%, 36% 1.2%, 40% 0%, 44% 1.2%, 48% 0%, 52% 1.2%, 56% 0%, 60% 1.2%,
-        64% 0%, 68% 1.2%, 72% 0%, 76% 1.2%, 80% 0%, 84% 1.2%, 88% 0%, 92% 1.2%,
-        96% 0%, 100% 1.2%,
-        100% 98.8%, 96% 100%, 92% 98.8%, 88% 100%, 84% 98.8%, 80% 100%, 76% 98.8%,
-        72% 100%, 68% 98.8%, 64% 100%, 60% 98.8%, 56% 100%, 52% 98.8%, 48% 100%,
-        44% 98.8%, 40% 100%, 36% 98.8%, 32% 100%, 28% 98.8%, 24% 100%, 20% 98.8%,
-        16% 100%, 12% 98.8%, 8% 100%, 4% 98.8%, 0% 100%
+        0% 0%, 4% 1.1%, 8% 0%, 12% 1.1%, 16% 0%, 20% 1.1%, 24% 0%, 28% 1.1%,
+        32% 0%, 36% 1.1%, 40% 0%, 44% 1.1%, 48% 0%, 52% 1.1%, 56% 0%, 60% 1.1%,
+        64% 0%, 68% 1.1%, 72% 0%, 76% 1.1%, 80% 0%, 84% 1.1%, 88% 0%, 92% 1.1%,
+        96% 0%, 100% 1.1%,
+        100% 98.9%, 96% 100%, 92% 98.9%, 88% 100%, 84% 98.9%, 80% 100%, 76% 98.9%,
+        72% 100%, 68% 98.9%, 64% 100%, 60% 98.9%, 56% 100%, 52% 98.9%, 48% 100%,
+        44% 98.9%, 40% 100%, 36% 98.9%, 32% 100%, 28% 98.9%, 24% 100%, 20% 98.9%,
+        16% 100%, 12% 98.9%, 8% 100%, 4% 98.9%, 0% 100%
       );
     }
 
+    .receipt-paper::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.045;
+      background-image: radial-gradient(#000 0.6px, transparent 0.6px);
+      background-size: 4px 4px;
+    }
+
     .rcpt-center { text-align: center; }
+
     .rcpt-brand {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 24px;
+      font-family: 'Space Mono', monospace;
+      font-size: 16.5px;
+      letter-spacing: 0.08em;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .rcpt-sub {
+      font-size: 10px;
       letter-spacing: 0.06em;
-      font-weight: 600;
-      margin-bottom: 2px;
+      color: #5d6658;
     }
 
     .rcpt-divider {
       border: none;
-      border-top: 1px dashed rgba(34, 37, 31, 0.35);
+      border-top: 1px dashed rgba(36, 41, 33, 0.28);
       margin: 14px 0;
     }
 
@@ -352,22 +370,42 @@
 
     .rcpt-row.total {
       font-weight: 700;
-      font-size: 12.5px;
+      font-size: 12px;
       margin-top: 10px;
     }
 
+    .rcpt-stamp {
+      display: inline-block;
+      margin: 10px 0 6px;
+      padding: 3px 10px;
+      border: 2px solid #7f9473;
+      border-radius: 4px;
+      color: #7f9473;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      transform: rotate(-8deg);
+      opacity: 0.85;
+    }
+
     .rcpt-barcode {
-      margin: 16px auto 6px;
+      margin: 10px auto 6px;
       height: 34px;
-      width: 78%;
+      width: 82%;
       background: repeating-linear-gradient(
         90deg,
-        #22251f 0 2px, transparent 2px 4px,
-        #22251f 4px 5px, transparent 5px 8px,
-        #22251f 8px 11px, transparent 11px 13px,
-        #22251f 13px 14px, transparent 14px 17px
+        #242921 0 2px, transparent 2px 4px,
+        #242921 4px 5px, transparent 5px 8px,
+        #242921 8px 11px, transparent 11px 13px,
+        #242921 13px 14px, transparent 14px 17px
       );
-      opacity: 0.82;
+      opacity: 0.85;
+    }
+
+    .rcpt-hidden {
+      margin-top: 10px;
+      font-size: 10px;
+      line-height: 1.55;
     }
 
     /* ===========================
@@ -757,7 +795,7 @@
     <div class="parcel-card">
       <div class="status-pill">
         <span class="status-dot"></span>
-        <span>Delivered • Parcel #06M</span>
+        <span>Delivered • Order #06M</span>
       </div>
       <h1 class="parcel-title">Your online order finally arrived.</h1>
       <p class="parcel-sub">
@@ -793,7 +831,7 @@
           <span class="tl-node"></span>
           <div>
             <span class="tl-label">Delivered to You</span>
-            <span class="tl-note">Half a year &amp; counting</span>
+            <span class="tl-note">23.06.2026 – 23.12.2026</span>
           </div>
           <span class="tl-time">MONTH 06</span>
         </div>
@@ -806,12 +844,12 @@
   <!-- MAIN EXPERIENCE -->
   <main id="experience">
     <header class="hero" id="top">
-      <div class="eyebrow">Six Months • Half-Year Edition</div>
+      <div class="eyebrow">USSS • Est. June 2026</div>
       <h1 class="hero-script script" id="kinetic-hero">Six Months of Us</h1>
       <p class="hero-sub">A receipt, a look-forward book, and three little promises.</p>
     </header>
 
-    <!-- SECTION 1: HALF-YEAR RECEIPT -->
+    <!-- SECTION 1: HALF-YEAR RECEIPT (SYNCED TO CONFIRMED PRINT) -->
     <section class="section-block">
       <div class="section-head">
         <div class="eyebrow">01 / Delivery Slip</div>
@@ -821,33 +859,41 @@
       <div class="receipt-wrap">
         <div class="receipt-paper">
           <div class="rcpt-center">
-            <div class="rcpt-brand">US — EST. JUNE 2026</div>
-            <div>ONLINE ORIGIN • IRL UPGRADE</div>
-            <div id="rcpt-order-no">ORDER #06M-15M • COPY 01/01</div>
+            <div class="rcpt-brand">USSS – EST. JUNE 2026</div>
+            <div class="rcpt-sub">ORDERED ONLINE • DELIVERED IRL</div>
+            <div class="rcpt-sub">ORDER #06M &nbsp;|&nbsp; DEC 2026</div>
           </div>
 
           <hr class="rcpt-divider" />
 
-          <div class="rcpt-row"><span>1x FRIENDSHIP WAIT (1Y 3M)</span><span>WORTH IT</span></div>
-          <div class="rcpt-row"><span>1x FIRST IRL MEET (+1.5M)</span><span>CORE MEM</span></div>
-          <div class="rcpt-row"><span>6x MONTHS TOGETHER</span><span>183 DAYS</span></div>
-          <div class="rcpt-row"><span>∞x CALLS &amp; INSIDE JOKES</span><span>0.00</span></div>
-          <div class="rcpt-row"><span>1x LOOK-FORWARD BOOK</span><span>INCLUDED</span></div>
-          <div class="rcpt-row"><span>3x DO-ANYTHING VOUCHERS</span><span>SCRATCH</span></div>
+          <div class="rcpt-row"><span>ORDER MANIFEST</span><span>CHECK</span></div>
+          <div class="rcpt-row"><span>DM IGNORED</span><span>N/A</span></div>
+          <div class="rcpt-row"><span>FLIRT</span><span>CHECK</span></div>
+          <div class="rcpt-row"><span>UNO</span><span>WON</span></div>
+          <div class="rcpt-row"><span>SURVIVAL</span><span>CHECK</span></div>
 
           <hr class="rcpt-divider" />
 
-          <div class="rcpt-row"><span>SUBTOTAL</span><span>PRICELESS</span></div>
-          <div class="rcpt-row"><span>RETURN / REFUND POLICY</span><span>NEVER</span></div>
-          <div class="rcpt-row total"><span>TOTAL DUE</span><span>FOREVER</span></div>
+          <div class="rcpt-row"><span>1x [GIFT]</span><span>IN HAND</span></div>
+          <div class="rcpt-row"><span>1x [WEBSITE]</span><span>UNBOXED</span></div>
+          <div class="rcpt-row"><span>3x SCRATCH CARDS</span><span>BELOW</span></div>
+          <div class="rcpt-row"><span>∞ FUTURE MEMORIES</span><span>PENDING</span></div>
+
+          <hr class="rcpt-divider" />
+
+          <div class="rcpt-row"><span>RETURNS / REFUNDS</span><span>NONE</span></div>
+          <div class="rcpt-row total"><span>TOTAL DUE</span><span>STAY FOREVER</span></div>
 
           <hr class="rcpt-divider" />
 
           <div class="rcpt-center">
-            <div>THANK YOU FOR BEING MINE.</div>
-            <div>KEEP THIS CLOSE FOR WHAT'S NEXT.</div>
+            <div class="rcpt-stamp">DELIVERED</div>
             <div class="rcpt-barcode"></div>
-            <div style="font-size: 9.5px; opacity: 0.7;">062026 — 122026 — ∞</div>
+            <div class="rcpt-sub" style="margin-top: 4px;">23.06.2026 – 23.12.2026 – ∞</div>
+            <div class="rcpt-hidden">
+              <strong>1x (HIDDEN ITEM) – ETA: ‘27</strong><br />
+              <span style="color: #5d6658;">(NO CORNERS. NO EDGES. NO END.)</span>
+            </div>
           </div>
         </div>
       </div>
@@ -911,7 +957,7 @@
 
     <!-- SECTION 4: VAGUE MONTH 12 CLIFFHANGER -->
     <section class="section-block cliffhanger-card" id="cliffhanger">
-      <div class="eyebrow">04 / Upcoming Shipment</div>
+      <div class="eyebrow">04 / Hidden Item • ETA: ‘27</div>
 
       <svg class="halo-svg" viewBox="0 0 100 100" aria-hidden="true">
         <circle class="halo-inner" cx="50" cy="50" r="30"></circle>
@@ -1011,15 +1057,15 @@
     let cw = 0, ch = 0;
     let pointerX = 0.5, pointerY = 0.5;
     let smoothX = 0.5, smoothY = 0.5;
-    let warmth = 0; // rises gently when prayer is sealed
+    let warmth = 0;
     let targetWarmth = 0;
 
     const flowerPalette = [
-      { petal: "#f4b9c4", center: "#f3d27a" }, // blush rose / hibiscus tint
-      { petal: "#f9e39e", center: "#d49c42" }, // buttercup
-      { petal: "#fffaf2", center: "#e8bf68" }, // white lily
-      { petal: "#f6ced6", center: "#e89aaa" }, // soft lotus pink
-      { petal: "#dce8cf", center: "#c89f54" }  // meadow cream
+      { petal: "#f4b9c4", center: "#f3d27a" },
+      { petal: "#f9e39e", center: "#d49c42" },
+      { petal: "#fffaf2", center: "#e8bf68" },
+      { petal: "#f6ced6", center: "#e89aaa" },
+      { petal: "#dce8cf", center: "#c89f54" }
     ];
 
     let stems = [];
@@ -1088,7 +1134,6 @@
       smoothY += (pointerY - smoothY) * 0.05;
       warmth += (targetWarmth - warmth) * 0.03;
 
-      // Sky gradient
       const sky = mCtx.createLinearGradient(0, 0, 0, ch);
       sky.addColorStop(0, warmth > 0.1 ? "#fbf6ec" : "#f6f7f1");
       sky.addColorStop(0.68, "#eef3e6");
@@ -1096,7 +1141,6 @@
       mCtx.fillStyle = sky;
       mCtx.fillRect(0, 0, cw, ch);
 
-      // Soft sunlit halo
       const sunX = cw * (0.78 + (smoothX - 0.5) * 0.08);
       const sunY = ch * (0.16 + (smoothY - 0.5) * 0.05);
       const sunGrad = mCtx.createRadialGradient(sunX, sunY, 10, sunX, sunY, Math.max(cw, ch) * 0.55);
@@ -1106,7 +1150,6 @@
       mCtx.fillStyle = sunGrad;
       mCtx.fillRect(0, 0, cw, ch);
 
-      // Rolling distant meadow hill
       mCtx.fillStyle = "rgba(195, 213, 175, 0.35)";
       mCtx.beginPath();
       mCtx.moveTo(0, ch * 0.86);
@@ -1117,7 +1160,6 @@
       mCtx.closePath();
       mCtx.fill();
 
-      // Swaying grass & generative flowers
       const wind = (smoothX - 0.5) * 28;
       for (const s of stems) {
         const sway = Math.sin(t * s.speed + s.phase) * 14 + wind * (s.height / (ch * 0.32));
@@ -1136,7 +1178,6 @@
         }
       }
 
-      // Drifting petals / pollen
       for (const p of particles) {
         p.x += p.vx + Math.sin(t + p.y * 0.01) * 0.25;
         p.y += p.vy - warmth * 0.25;
@@ -1349,7 +1390,6 @@
         canvas.height = h * dpr;
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-        // Brushed metallic pastel foil
         const grad = ctx.createLinearGradient(0, 0, w, h);
         grad.addColorStop(0, card.foilPalette[0]);
         grad.addColorStop(0.5, card.foilPalette[1]);
@@ -1358,7 +1398,6 @@
         ctx.fillStyle = grad;
         ctx.fillRect(0, 0, w, h);
 
-        // Soft matte shimmer lines
         ctx.strokeStyle = "rgba(255, 255, 255, 0.24)";
         ctx.lineWidth = 1;
         for (let i = -h; i < w + h; i += 14) {
@@ -1368,12 +1407,10 @@
           ctx.stroke();
         }
 
-        // Foil inner border
         ctx.strokeStyle = "rgba(255, 255, 255, 0.55)";
         ctx.lineWidth = 1;
         ctx.strokeRect(10, 10, w - 20, h - 20);
 
-        // Foil label
         ctx.fillStyle = "rgba(36, 41, 33, 0.72)";
         ctx.font = "500 11px 'Space Mono', monospace";
         ctx.textAlign = "center";
@@ -1412,7 +1449,7 @@
         if (cleared) return;
         const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
         let transparent = 0;
-        const step = 32; // fast sample
+        const step = 32;
         const total = imgData.length / (4 * step);
         for (let i = 3; i < imgData.length; i += 4 * step) {
           if (imgData[i] < 40) transparent++;
@@ -1454,7 +1491,6 @@
       canvas.addEventListener("pointercancel", endDraw);
       fallbackBtn.addEventListener("click", clearCard);
 
-      // Initialize once fonts/layout settle
       requestAnimationFrame(() => setTimeout(initFoil, 120));
     });
   </script>
