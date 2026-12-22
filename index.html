@@ -1,0 +1,1498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Parcel #06M — Six Months</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,400&family=Pinyon+Script&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-sky: #f6f7f1;
+      --bg-meadow: #e9f0df;
+      --paper: #fdfbf6;
+      --paper-warm: #f7f2e7;
+      --ink: #242921;
+      --ink-soft: #5d6658;
+      --ink-faint: #8f9888;
+      --blush: #eeb6be;
+      --marigold: #e7c66d;
+      --sage: #8da67e;
+      --gold: #b89146;
+      --border: rgba(36, 41, 33, 0.12);
+      --shadow: 0 18px 50px rgba(45, 58, 39, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg-sky);
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    body {
+      min-height: 100dvh;
+      overflow-x: hidden;
+      background: transparent;
+      line-height: 1.55;
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    /* Generative Meadow Canvas */
+    #meadow-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Subtle Cloud Lift Overlay */
+    .cloud-veil {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at 50% 40%, rgba(253, 251, 246, 0.96), rgba(246, 247, 241, 0.85));
+      opacity: 0;
+      pointer-events: none;
+      z-index: 30;
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .cloud-veil.active {
+      opacity: 1;
+    }
+
+    /* Layout Containers */
+    main {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 20px 18px 96px;
+    }
+
+    /* Typography Helpers */
+    .serif { font-family: 'Cormorant Garamond', Georgia, serif; }
+    .script { font-family: 'Pinyon Script', cursive; font-weight: 400; }
+    .mono { font-family: 'Space Mono', monospace; }
+
+    .kinetic-word {
+      display: inline-block;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+
+    .eyebrow {
+      font-family: 'Space Mono', monospace;
+      font-size: 10.5px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+
+    /* ===========================
+       ACT 1: ONLINE PARCEL INTRO
+    =========================== */
+    #intro-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 22px;
+      transition: opacity 0.85s ease, transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #intro-screen.exiting {
+      opacity: 0;
+      transform: translateY(-48px) scale(0.98);
+      pointer-events: none;
+    }
+
+    .parcel-card {
+      width: 100%;
+      max-width: 410px;
+      background: rgba(253, 251, 246, 0.93);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 28px 24px 24px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .parcel-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--sage), var(--marigold), var(--blush));
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: #edf3e6;
+      color: #3f5835;
+      margin-bottom: 16px;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #5b8749;
+      animation: pulseDot 2s infinite;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.45); opacity: 0.55; }
+    }
+
+    .parcel-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 32px;
+      line-height: 1.12;
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+
+    .parcel-sub {
+      font-size: 13.5px;
+      color: var(--ink-soft);
+      margin-bottom: 22px;
+    }
+
+    .timeline-box {
+      border-top: 1px dashed var(--border);
+      border-bottom: 1px dashed var(--border);
+      padding: 16px 0;
+      margin-bottom: 22px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .tl-row {
+      display: grid;
+      grid-template-columns: 16px 1fr auto;
+      align-items: start;
+      gap: 10px;
+      font-size: 12.5px;
+    }
+
+    .tl-node {
+      width: 8px;
+      height: 8px;
+      margin-top: 5px;
+      border-radius: 50%;
+      border: 1.5px solid var(--sage);
+      background: var(--paper);
+    }
+    .tl-row.done .tl-node {
+      background: var(--sage);
+    }
+
+    .tl-label { font-weight: 500; color: var(--ink); }
+    .tl-note { display: block; font-size: 11.5px; color: var(--ink-soft); }
+    .tl-time {
+      font-family: 'Space Mono', monospace;
+      font-size: 10.5px;
+      color: var(--ink-soft);
+      text-align: right;
+    }
+
+    .btn-primary {
+      width: 100%;
+      border: none;
+      border-radius: 999px;
+      padding: 14px 20px;
+      background: var(--ink);
+      color: var(--paper);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.25s ease;
+    }
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    /* ===========================
+       MAIN EXPERIENCE (POST-UNBOX)
+    =========================== */
+    #experience {
+      opacity: 0;
+      transform: translateY(28px);
+      pointer-events: none;
+      transition: opacity 0.9s ease, transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #experience.revealed {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    /* Hero Header */
+    .hero {
+      text-align: center;
+      padding: 44px 8px 34px;
+    }
+
+    .hero-script {
+      font-size: clamp(50px, 13vw, 72px);
+      line-height: 0.95;
+      color: var(--ink);
+      margin: 10px 0 8px;
+    }
+
+    .hero-sub {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 20px;
+      color: var(--ink-soft);
+    }
+
+    /* Section Spacing & Reveal */
+    .section-block {
+      margin-top: 42px;
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.8s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .section-block.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .section-head {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 32px;
+      font-weight: 500;
+      line-height: 1.15;
+      margin-top: 6px;
+    }
+
+    /* ===========================
+       SECTION 1: HALF-YEAR RECEIPT
+    =========================== */
+    .receipt-wrap {
+      max-width: 370px;
+      margin: 0 auto;
+      filter: drop-shadow(0 16px 32px rgba(36, 41, 33, 0.08));
+    }
+
+    .receipt-paper {
+      background: #fdfbf6;
+      padding: 28px 22px 30px;
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      color: #242921;
+      position: relative;
+      overflow: hidden;
+      clip-path: polygon(
+        0% 0%, 4% 1.1%, 8% 0%, 12% 1.1%, 16% 0%, 20% 1.1%, 24% 0%, 28% 1.1%,
+        32% 0%, 36% 1.1%, 40% 0%, 44% 1.1%, 48% 0%, 52% 1.1%, 56% 0%, 60% 1.1%,
+        64% 0%, 68% 1.1%, 72% 0%, 76% 1.1%, 80% 0%, 84% 1.1%, 88% 0%, 92% 1.1%,
+        96% 0%, 100% 1.1%,
+        100% 98.9%, 96% 100%, 92% 98.9%, 88% 100%, 84% 98.9%, 80% 100%, 76% 98.9%,
+        72% 100%, 68% 98.9%, 64% 100%, 60% 98.9%, 56% 100%, 52% 98.9%, 48% 100%,
+        44% 98.9%, 40% 100%, 36% 98.9%, 32% 100%, 28% 98.9%, 24% 100%, 20% 98.9%,
+        16% 100%, 12% 98.9%, 8% 100%, 4% 98.9%, 0% 100%
+      );
+    }
+
+    .receipt-paper::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.045;
+      background-image: radial-gradient(#000 0.6px, transparent 0.6px);
+      background-size: 4px 4px;
+    }
+
+    .rcpt-center { text-align: center; }
+
+    .rcpt-brand {
+      font-family: 'Space Mono', monospace;
+      font-size: 16.5px;
+      letter-spacing: 0.08em;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .rcpt-sub {
+      font-size: 10px;
+      letter-spacing: 0.06em;
+      color: #5d6658;
+    }
+
+    .rcpt-divider {
+      border: none;
+      border-top: 1px dashed rgba(36, 41, 33, 0.28);
+      margin: 14px 0;
+    }
+
+    .rcpt-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 7px 0;
+    }
+
+    .rcpt-row.total {
+      font-weight: 700;
+      font-size: 12px;
+      margin-top: 10px;
+    }
+
+    .rcpt-stamp {
+      display: inline-block;
+      margin: 10px 0 6px;
+      padding: 3px 10px;
+      border: 2px solid #7f9473;
+      border-radius: 4px;
+      color: #7f9473;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      transform: rotate(-8deg);
+      opacity: 0.85;
+    }
+
+    .rcpt-barcode {
+      margin: 10px auto 6px;
+      height: 34px;
+      width: 82%;
+      background: repeating-linear-gradient(
+        90deg,
+        #242921 0 2px, transparent 2px 4px,
+        #242921 4px 5px, transparent 5px 8px,
+        #242921 8px 11px, transparent 11px 13px,
+        #242921 13px 14px, transparent 14px 17px
+      );
+      opacity: 0.85;
+    }
+
+    .rcpt-hidden {
+      margin-top: 10px;
+      font-size: 10px;
+      line-height: 1.55;
+    }
+
+    /* ===========================
+       SECTION 2: LOOK-FORWARD BOOK
+    =========================== */
+    .book-card {
+      background: rgba(253, 251, 246, 0.94);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 28px 22px 30px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+      transition: box-shadow 0.8s ease, border-color 0.8s ease;
+    }
+
+    .book-card.blessed {
+      border-color: rgba(184, 145, 70, 0.45);
+      box-shadow: 0 20px 60px rgba(184, 145, 70, 0.16);
+    }
+
+    .book-intro {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 19px;
+      line-height: 1.5;
+      color: var(--ink);
+      text-align: center;
+      margin-bottom: 24px;
+      padding: 0 6px;
+    }
+
+    .chapter-block {
+      margin-bottom: 22px;
+    }
+
+    .chapter-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--sage);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .chapter-label::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .goal-list {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .goal-pill {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 17.5px;
+      line-height: 1.25;
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: var(--paper-warm);
+      border: 1px solid rgba(36, 41, 33, 0.09);
+      color: var(--ink);
+      cursor: pointer;
+      transition: transform 0.25s ease, background 0.4s ease, border-color 0.4s ease, color 0.4s ease;
+      user-select: none;
+    }
+
+    .goal-pill:hover,
+    .goal-pill.picked {
+      background: #f4ebd4;
+      border-color: rgba(184, 145, 70, 0.55);
+      transform: translateY(-2px);
+    }
+
+    .book-card.blessed .goal-pill {
+      background: #fbf4e2;
+      border-color: rgba(184, 145, 70, 0.42);
+    }
+
+    /* Unwritten Pages */
+    .unwritten-box {
+      margin-top: 22px;
+      padding: 18px 16px;
+      border-radius: 16px;
+      background: linear-gradient(180deg, rgba(247, 242, 231, 0.55), rgba(253, 251, 246, 0.9));
+      border: 1px dashed rgba(36, 41, 33, 0.2);
+    }
+
+    .unwritten-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 18.5px;
+      margin-bottom: 12px;
+      color: var(--ink-soft);
+    }
+
+    .dotted-line {
+      height: 26px;
+      border-bottom: 1px dotted rgba(36, 41, 33, 0.28);
+      display: flex;
+      align-items: flex-end;
+      padding-bottom: 3px;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 14.5px;
+      color: var(--ink-faint);
+    }
+
+    /* Hold-to-Pray Wax Seal */
+    .prayer-zone {
+      margin-top: 28px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .prayer-prompt {
+      font-size: 13px;
+      color: var(--ink-soft);
+      margin-bottom: 16px;
+    }
+
+    .seal-btn {
+      position: relative;
+      width: 96px;
+      height: 96px;
+      border: none;
+      background: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      touch-action: manipulation;
+    }
+
+    .seal-ring {
+      position: absolute;
+      inset: 0;
+      transform: rotate(-90deg);
+    }
+
+    .seal-ring circle.track {
+      fill: none;
+      stroke: rgba(184, 145, 70, 0.2);
+      stroke-width: 2.5;
+    }
+
+    .seal-ring circle.fill {
+      fill: none;
+      stroke: var(--gold);
+      stroke-width: 3;
+      stroke-linecap: round;
+      stroke-dasharray: 276.46;
+      stroke-dashoffset: 276.46;
+    }
+
+    .seal-core {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #e5ca87, #b99144);
+      color: #fffdf9;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px rgba(184, 145, 70, 0.32), inset 0 2px 4px rgba(255, 255, 255, 0.45);
+      transition: transform 0.25s ease;
+    }
+
+    .seal-btn.holding .seal-core {
+      transform: scale(0.93);
+    }
+
+    .seal-core span {
+      font-family: 'Space Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .prayer-blessing {
+      margin-top: 16px;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 19.5px;
+      line-height: 1.45;
+      color: var(--ink);
+      opacity: 0;
+      max-height: 0;
+      overflow: hidden;
+      transition: opacity 0.9s ease, max-height 0.9s ease;
+    }
+
+    .prayer-blessing.shown {
+      opacity: 1;
+      max-height: 180px;
+    }
+
+    /* ===========================
+       SECTION 3: SCRATCH-OFF CARDS
+    =========================== */
+    .scratch-stack {
+      display: grid;
+      gap: 18px;
+    }
+
+    .scratch-shell {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      background: var(--paper);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      min-height: 174px;
+    }
+
+    .scratch-under {
+      padding: 22px 22px 20px;
+      min-height: 174px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background:
+        radial-gradient(circle at 90% 15%, rgba(238, 182, 190, 0.22), transparent 55%),
+        radial-gradient(circle at 12% 88%, rgba(231, 198, 109, 0.22), transparent 55%),
+        var(--paper);
+    }
+
+    .pass-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      color: var(--ink-soft);
+      text-transform: uppercase;
+    }
+
+    .pass-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 27px;
+      font-weight: 500;
+      line-height: 1.15;
+      margin: 10px 0 6px;
+    }
+
+    .pass-desc {
+      font-size: 13.5px;
+      color: var(--ink-soft);
+    }
+
+    .pass-foot {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      justify-content: space-between;
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      color: var(--ink-faint);
+    }
+
+    .scratch-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      cursor: crosshair;
+      transition: opacity 0.65s ease;
+    }
+
+    .scratch-shell.cleared .scratch-canvas {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .reveal-fallback {
+      position: absolute;
+      right: 12px;
+      bottom: 10px;
+      z-index: 3;
+      border: none;
+      background: rgba(253, 251, 246, 0.72);
+      color: var(--ink-soft);
+      font-family: 'Space Mono', monospace;
+      font-size: 9.5px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: opacity 0.4s ease;
+    }
+
+    .scratch-shell.cleared .reveal-fallback {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* ===========================
+       SECTION 4: MONTH 12 CLIFFHANGER
+    =========================== */
+    .cliffhanger-card {
+      background: rgba(253, 251, 246, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 36px 24px 32px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .halo-svg {
+      width: 82px;
+      height: 82px;
+      margin: 16px auto 18px;
+      display: block;
+    }
+
+    .halo-circle {
+      fill: none;
+      stroke: var(--gold);
+      stroke-width: 1.75;
+      stroke-dasharray: 220;
+      stroke-dashoffset: 220;
+      transition: stroke-dashoffset 2.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .cliffhanger-card.in-view .halo-circle {
+      stroke-dashoffset: 0;
+    }
+
+    .halo-inner {
+      fill: none;
+      stroke: rgba(184, 145, 70, 0.28);
+      stroke-width: 0.9;
+    }
+
+    .cliff-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      line-height: 1.48;
+      color: var(--ink);
+      max-width: 380px;
+      margin: 0 auto 14px;
+    }
+
+    .cliff-meta {
+      font-family: 'Space Mono', monospace;
+      font-size: 10.5px;
+      letter-spacing: 0.14em;
+      color: var(--ink-faint);
+      text-transform: uppercase;
+    }
+
+    .back-meadow {
+      display: inline-block;
+      margin-top: 38px;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 18px;
+      color: var(--ink-soft);
+      text-decoration: none;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 2px;
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="meadow-canvas" aria-hidden="true"></canvas>
+  <div class="cloud-veil" id="cloud-veil"></div>
+
+  <!-- ACT 1: ONLINE DELIVERY UNBOXING -->
+  <section id="intro-screen" aria-label="Delivery Arrival">
+    <div class="parcel-card">
+      <div class="status-pill">
+        <span class="status-dot"></span>
+        <span>Delivered • Order #06M</span>
+      </div>
+      <h1 class="parcel-title">Your online order finally arrived.</h1>
+      <p class="parcel-sub">
+        Placed somewhere on the internet. Took its sweet time in transit—worth every single day.
+      </p>
+
+      <div class="timeline-box">
+        <div class="tl-row done">
+          <span class="tl-node"></span>
+          <div>
+            <span class="tl-label">Order Placed Online</span>
+            <span class="tl-note">Started as friends</span>
+          </div>
+          <span class="tl-time">DAY 00</span>
+        </div>
+        <div class="tl-row done">
+          <span class="tl-node"></span>
+          <div>
+            <span class="tl-label">In Transit &amp; Processing</span>
+            <span class="tl-note">Slowest shipping ever, best upgrade</span>
+          </div>
+          <span class="tl-time">1 YR 3 MOS</span>
+        </div>
+        <div class="tl-row done">
+          <span class="tl-node"></span>
+          <div>
+            <span class="tl-label">First In-Person Checkpoint</span>
+            <span class="tl-note">Finally out of the screen</span>
+          </div>
+          <span class="tl-time">+1.5 MOS</span>
+        </div>
+        <div class="tl-row done">
+          <span class="tl-node"></span>
+          <div>
+            <span class="tl-label">Delivered to You</span>
+            <span class="tl-note">23.06.2026 – 23.12.2026</span>
+          </div>
+          <span class="tl-time">MONTH 06</span>
+        </div>
+      </div>
+
+      <button class="btn-primary" id="open-parcel-btn">Open Delivery</button>
+    </div>
+  </section>
+
+  <!-- MAIN EXPERIENCE -->
+  <main id="experience">
+    <header class="hero" id="top">
+      <div class="eyebrow">USSS • Est. June 2026</div>
+      <h1 class="hero-script script" id="kinetic-hero">Six Months of Us</h1>
+      <p class="hero-sub">A receipt, a look-forward book, and three little promises.</p>
+    </header>
+
+    <!-- SECTION 1: HALF-YEAR RECEIPT (SYNCED TO CONFIRMED PRINT) -->
+    <section class="section-block">
+      <div class="section-head">
+        <div class="eyebrow">01 / Delivery Slip</div>
+        <h2 class="section-title">The Half-Year Receipt</h2>
+      </div>
+
+      <div class="receipt-wrap">
+        <div class="receipt-paper">
+          <div class="rcpt-center">
+            <div class="rcpt-brand">USSS – EST. JUNE 2026</div>
+            <div class="rcpt-sub">ORDERED ONLINE • DELIVERED IRL</div>
+            <div class="rcpt-sub">ORDER #06M &nbsp;|&nbsp; DEC 2026</div>
+          </div>
+
+          <hr class="rcpt-divider" />
+
+          <div class="rcpt-row"><span>ORDER MANIFEST</span><span>CHECK</span></div>
+          <div class="rcpt-row"><span>DM IGNORED</span><span>N/A</span></div>
+          <div class="rcpt-row"><span>FLIRT</span><span>CHECK</span></div>
+          <div class="rcpt-row"><span>UNO</span><span>WON</span></div>
+          <div class="rcpt-row"><span>SURVIVAL</span><span>CHECK</span></div>
+
+          <hr class="rcpt-divider" />
+
+          <div class="rcpt-row"><span>1x [GIFT]</span><span>IN HAND</span></div>
+          <div class="rcpt-row"><span>1x [WEBSITE]</span><span>UNBOXED</span></div>
+          <div class="rcpt-row"><span>3x SCRATCH CARDS</span><span>BELOW</span></div>
+          <div class="rcpt-row"><span>∞ FUTURE MEMORIES</span><span>PENDING</span></div>
+
+          <hr class="rcpt-divider" />
+
+          <div class="rcpt-row"><span>RETURNS / REFUNDS</span><span>NONE</span></div>
+          <div class="rcpt-row total"><span>TOTAL DUE</span><span>STAY FOREVER</span></div>
+
+          <hr class="rcpt-divider" />
+
+          <div class="rcpt-center">
+            <div class="rcpt-stamp">DELIVERED</div>
+            <div class="rcpt-barcode"></div>
+            <div class="rcpt-sub" style="margin-top: 4px;">23.06.2026 – 23.12.2026 – ∞</div>
+            <div class="rcpt-hidden">
+              <strong>1x (HIDDEN ITEM) – ETA: ‘27</strong><br />
+              <span style="color: #5d6658;">(NO CORNERS. NO EDGES. NO END.)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: THE LOOK-FORWARD BOOK -->
+    <section class="section-block">
+      <div class="section-head">
+        <div class="eyebrow">02 / The Look-Forward Book</div>
+        <h2 class="section-title">Everything We’re Waiting For</h2>
+      </div>
+
+      <div class="book-card" id="book-card">
+        <p class="book-intro">
+          Every line we wrote down together—kept in one place so we can look forward to checking them off one by one this year.
+        </p>
+
+        <div id="chapters-container"></div>
+
+        <div class="unwritten-box">
+          <div class="unwritten-title">And the unwritten pages—</div>
+          <div class="dotted-line">for the random plans we haven't even thought of yet</div>
+          <div class="dotted-line">for the quiet days that turn into our favorite memories</div>
+          <div class="dotted-line">for every unexpected happy surprise coming our way</div>
+        </div>
+
+        <div class="prayer-zone">
+          <p class="prayer-prompt" id="prayer-prompt">
+            Press &amp; hold the seal for two seconds—make a quiet prayer that all of this comes true this year.
+          </p>
+
+          <button class="seal-btn" id="seal-btn" aria-label="Hold to make a prayer">
+            <svg class="seal-ring" viewBox="0 0 96 96">
+              <circle class="track" cx="48" cy="48" r="44"></circle>
+              <circle class="fill" id="seal-progress" cx="48" cy="48" r="44"></circle>
+            </svg>
+            <div class="seal-core">
+              <span>Hold</span>
+            </div>
+          </button>
+
+          <p class="prayer-blessing" id="prayer-blessing">
+            May every single line we wrote find its way to us this year—and may the unwritten pages surprise us even more.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: SCRATCH-OFF DO-ANYTHING CARDS -->
+    <section class="section-block">
+      <div class="section-head">
+        <div class="eyebrow">03 / Scratch-Off Passes</div>
+        <h2 class="section-title">Three "Do Anything" Cards</h2>
+        <p style="font-size: 13.5px; color: var(--ink-soft); margin-top: 6px;">
+          Rub the foil with your finger to uncover your passes.
+        </p>
+      </div>
+
+      <div class="scratch-stack" id="scratch-stack"></div>
+    </section>
+
+    <!-- SECTION 4: VAGUE MONTH 12 CLIFFHANGER -->
+    <section class="section-block cliffhanger-card" id="cliffhanger">
+      <div class="eyebrow">04 / Hidden Item • ETA: ‘27</div>
+
+      <svg class="halo-svg" viewBox="0 0 100 100" aria-hidden="true">
+        <circle class="halo-inner" cx="50" cy="50" r="30"></circle>
+        <circle class="halo-circle" cx="50" cy="50" r="35"></circle>
+      </svg>
+
+      <p class="cliff-quote">
+        Tracking unavailable for now. No corners, no edges, no end—something small enough to carry everywhere, and quiet enough to mean forever.
+      </p>
+      <div class="cliff-meta">Scheduled Dispatch • Month 12 • Keep a little space ready</div>
+
+      <a href="#top" class="back-meadow">Back to the meadow ↑</a>
+    </section>
+  </main>
+
+  <script>
+    /* =======================================================
+       EASY EDIT CONFIG — Tweak goals or scratch cards anytime
+    ======================================================= */
+    const CONFIG = {
+      chapters: [
+        {
+          title: "I. Languages & Little Rituals",
+          goals: [
+            "Talk in Sindhi – English – Hindi",
+            "Talk in Spanish",
+            "More video calls",
+            "Matching things",
+            "Finding new hobbies together"
+          ]
+        },
+        {
+          title: "II. Dates, Chaos & Memories",
+          goals: [
+            "10+ proper dates",
+            "Go to a fair this year",
+            "Go to movies together",
+            "Photo booth",
+            "Trips",
+            "Sleepovers",
+            "Playing games together",
+            "Watch & remake our romcoms",
+            "Cook together",
+            "Workout together",
+            "Have so many photos, videos & good memories of us together"
+          ]
+        },
+        {
+          title: "III. Soul, Roots & Ahead",
+          goals: [
+            "Be spiritual together",
+            "Ekadashi Vrats",
+            "Visit mandir together",
+            "Study together",
+            "Common friends",
+            "Same city, college",
+            "Shaadi"
+          ]
+        }
+      ],
+      scratchCards: [
+        {
+          id: "PASS 01 / 03",
+          foilLabel: "SCRATCH TO REVEAL • PASS 01",
+          title: "The No-Excuses Pass",
+          desc: "Good for one spontaneous plan, dare, or request. Zero questions asked—say the word and I’m in.",
+          footerLeft: "REDEEMABLE ANYTIME",
+          footerRight: "EXPIRES: NEVER",
+          foilPalette: ["#e5d3b3", "#d3b88c", "#c8a979"]
+        },
+        {
+          id: "PASS 02 / 03",
+          foilLabel: "SCRATCH TO REVEAL • PASS 02",
+          title: "Total Veto Night",
+          desc: "You pick the movie, the game, the romcom scene we remake, or the midnight call topic. Full control.",
+          footerLeft: "YOUR CALL ONLY",
+          footerRight: "EXPIRES: NEVER",
+          foilPalette: ["#e9cfd3", "#dbb7be", "#cda3ac"]
+        },
+        {
+          id: "PASS 03 / 03",
+          foilLabel: "SCRATCH TO REVEAL • PASS 03",
+          title: "The Do-Anything Wildcard",
+          desc: "Literally anything you want—big or silly, online or in person. Screenshot this and cash it in whenever.",
+          footerLeft: "GOLDEN WILDCARD",
+          footerRight: "EXPIRES: NEVER",
+          foilPalette: ["#d6dfc9", "#becba9", "#a9ba92"]
+        }
+      ]
+    };
+
+    /* =======================================================
+       1. GENERATIVE PASTEL MEADOW (katiasmet.com inspired)
+    ======================================================= */
+    const meadowCanvas = document.getElementById("meadow-canvas");
+    const mCtx = meadowCanvas.getContext("2d");
+    let cw = 0, ch = 0;
+    let pointerX = 0.5, pointerY = 0.5;
+    let smoothX = 0.5, smoothY = 0.5;
+    let warmth = 0;
+    let targetWarmth = 0;
+
+    const flowerPalette = [
+      { petal: "#f4b9c4", center: "#f3d27a" },
+      { petal: "#f9e39e", center: "#d49c42" },
+      { petal: "#fffaf2", center: "#e8bf68" },
+      { petal: "#f6ced6", center: "#e89aaa" },
+      { petal: "#dce8cf", center: "#c89f54" }
+    ];
+
+    let stems = [];
+    let particles = [];
+
+    function seedMeadow() {
+      stems = [];
+      const count = Math.min(54, Math.max(28, Math.floor(cw / 16)));
+      for (let i = 0; i < count; i++) {
+        const hasFlower = i % 2 === 0;
+        stems.push({
+          x: (i / count) * cw + (Math.random() - 0.5) * 28,
+          height: (0.12 + Math.random() * 0.22) * ch,
+          phase: Math.random() * Math.PI * 2,
+          speed: 0.7 + Math.random() * 0.65,
+          curve: (Math.random() - 0.5) * 24,
+          hasFlower,
+          petals: 5 + Math.floor(Math.random() * 3),
+          size: 5 + Math.random() * 7.5,
+          colors: flowerPalette[Math.floor(Math.random() * flowerPalette.length)]
+        });
+      }
+
+      particles = Array.from({ length: 24 }, () => ({
+        x: Math.random() * cw,
+        y: Math.random() * ch,
+        r: 1.5 + Math.random() * 2.8,
+        vx: 0.12 + Math.random() * 0.28,
+        vy: -0.18 - Math.random() * 0.28,
+        alpha: 0.25 + Math.random() * 0.45,
+        hue: Math.random() > 0.5 ? "#f4b9c4" : "#e7c66d"
+      }));
+    }
+
+    function resizeMeadow() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      cw = window.innerWidth;
+      ch = window.innerHeight;
+      meadowCanvas.width = cw * dpr;
+      meadowCanvas.height = ch * dpr;
+      mCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      seedMeadow();
+    }
+
+    function drawFlower(x, y, size, petalCount, colors, angle) {
+      mCtx.save();
+      mCtx.translate(x, y);
+      mCtx.rotate(angle);
+      mCtx.fillStyle = colors.petal;
+      for (let i = 0; i < petalCount; i++) {
+        mCtx.rotate((Math.PI * 2) / petalCount);
+        mCtx.beginPath();
+        mCtx.ellipse(0, -size * 0.62, size * 0.38, size * 0.68, 0, 0, Math.PI * 2);
+        mCtx.fill();
+      }
+      mCtx.fillStyle = colors.center;
+      mCtx.beginPath();
+      mCtx.arc(0, 0, size * 0.3, 0, Math.PI * 2);
+      mCtx.fill();
+      mCtx.restore();
+    }
+
+    function animateMeadow(ts) {
+      const t = ts * 0.001;
+      smoothX += (pointerX - smoothX) * 0.05;
+      smoothY += (pointerY - smoothY) * 0.05;
+      warmth += (targetWarmth - warmth) * 0.03;
+
+      const sky = mCtx.createLinearGradient(0, 0, 0, ch);
+      sky.addColorStop(0, warmth > 0.1 ? "#fbf6ec" : "#f6f7f1");
+      sky.addColorStop(0.68, "#eef3e6");
+      sky.addColorStop(1, "#dfe9d1");
+      mCtx.fillStyle = sky;
+      mCtx.fillRect(0, 0, cw, ch);
+
+      const sunX = cw * (0.78 + (smoothX - 0.5) * 0.08);
+      const sunY = ch * (0.16 + (smoothY - 0.5) * 0.05);
+      const sunGrad = mCtx.createRadialGradient(sunX, sunY, 10, sunX, sunY, Math.max(cw, ch) * 0.55);
+      sunGrad.addColorStop(0, `rgba(247, 223, 157, ${0.28 + warmth * 0.16})`);
+      sunGrad.addColorStop(0.55, `rgba(244, 198, 206, ${0.12 + warmth * 0.06})`);
+      sunGrad.addColorStop(1, "rgba(246, 247, 241, 0)");
+      mCtx.fillStyle = sunGrad;
+      mCtx.fillRect(0, 0, cw, ch);
+
+      mCtx.fillStyle = "rgba(195, 213, 175, 0.35)";
+      mCtx.beginPath();
+      mCtx.moveTo(0, ch * 0.86);
+      mCtx.quadraticCurveTo(cw * 0.35, ch * 0.78, cw * 0.7, ch * 0.85);
+      mCtx.quadraticCurveTo(cw * 0.88, ch * 0.88, cw, ch * 0.83);
+      mCtx.lineTo(cw, ch);
+      mCtx.lineTo(0, ch);
+      mCtx.closePath();
+      mCtx.fill();
+
+      const wind = (smoothX - 0.5) * 28;
+      for (const s of stems) {
+        const sway = Math.sin(t * s.speed + s.phase) * 14 + wind * (s.height / (ch * 0.32));
+        const tipX = s.x + s.curve + sway;
+        const tipY = ch - s.height;
+
+        mCtx.strokeStyle = "rgba(116, 145, 98, 0.42)";
+        mCtx.lineWidth = s.hasFlower ? 1.5 : 1.1;
+        mCtx.beginPath();
+        mCtx.moveTo(s.x, ch + 4);
+        mCtx.quadraticCurveTo(s.x + sway * 0.4, ch - s.height * 0.55, tipX, tipY);
+        mCtx.stroke();
+
+        if (s.hasFlower) {
+          drawFlower(tipX, tipY, s.size, s.petals, s.colors, sway * 0.02);
+        }
+      }
+
+      for (const p of particles) {
+        p.x += p.vx + Math.sin(t + p.y * 0.01) * 0.25;
+        p.y += p.vy - warmth * 0.25;
+        if (p.y < -12) { p.y = ch + 12; p.x = Math.random() * cw; }
+        if (p.x > cw + 12) p.x = -12;
+
+        mCtx.globalAlpha = p.alpha;
+        mCtx.fillStyle = p.hue;
+        mCtx.beginPath();
+        mCtx.ellipse(p.x, p.y, p.r * 1.4, p.r * 0.85, t + p.x * 0.02, 0, Math.PI * 2);
+        mCtx.fill();
+      }
+      mCtx.globalAlpha = 1;
+
+      requestAnimationFrame(animateMeadow);
+    }
+
+    window.addEventListener("pointermove", (e) => {
+      pointerX = e.clientX / Math.max(1, cw);
+      pointerY = e.clientY / Math.max(1, ch);
+    }, { passive: true });
+
+    let lastW = window.innerWidth;
+    window.addEventListener("resize", () => {
+      if (Math.abs(window.innerWidth - lastW) > 10) {
+        lastW = window.innerWidth;
+        resizeMeadow();
+      }
+    });
+
+    resizeMeadow();
+    requestAnimationFrame(animateMeadow);
+
+    /* =======================================================
+       2. KINETIC SCRIPT TITLE (Leans slightly with pointer)
+    ======================================================= */
+    const heroEl = document.getElementById("kinetic-hero");
+    const heroText = heroEl.textContent;
+    heroEl.innerHTML = heroText.split("").map(ch =>
+      ch === " " ? " " : `<span class="kinetic-word">${ch}</span>`
+    ).join("");
+
+    const letters = heroEl.querySelectorAll(".kinetic-word");
+    window.addEventListener("pointermove", (e) => {
+      letters.forEach((span) => {
+        const rect = span.getBoundingClientRect();
+        const dx = e.clientX - (rect.left + rect.width / 2);
+        const dy = e.clientY - (rect.top + rect.height / 2);
+        const dist = Math.hypot(dx, dy);
+        if (dist < 130) {
+          const force = (1 - dist / 130);
+          const tilt = (dx > 0 ? -1 : 1) * force * 14;
+          const shiftY = -force * 6;
+          span.style.transform = `translateY(${shiftY}px) rotate(${tilt}deg)`;
+        } else {
+          span.style.transform = "";
+        }
+      });
+    }, { passive: true });
+
+    /* =======================================================
+       3. ACT 1 -> MAIN EXPERIENCE TRANSITION
+    ======================================================= */
+    const introScreen = document.getElementById("intro-screen");
+    const experience = document.getElementById("experience");
+    const cloudVeil = document.getElementById("cloud-veil");
+
+    document.getElementById("open-parcel-btn").addEventListener("click", () => {
+      cloudVeil.classList.add("active");
+      introScreen.classList.add("exiting");
+      setTimeout(() => {
+        introScreen.style.display = "none";
+        experience.classList.add("revealed");
+        cloudVeil.classList.remove("active");
+        observeSections();
+      }, 620);
+    });
+
+    function observeSections() {
+      const blocks = document.querySelectorAll(".section-block");
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("in-view");
+          }
+        });
+      }, { threshold: 0.14 });
+      blocks.forEach((b) => io.observe(b));
+    }
+
+    /* =======================================================
+       4. RENDER LOOK-FORWARD BOOK & HOLD-TO-PRAY SEAL
+    ======================================================= */
+    const chaptersContainer = document.getElementById("chapters-container");
+    CONFIG.chapters.forEach((chItem) => {
+      const div = document.createElement("div");
+      div.className = "chapter-block";
+      div.innerHTML = `
+        <div class="chapter-label">${chItem.title}</div>
+        <ul class="goal-list">
+          ${chItem.goals.map(g => `<li class="goal-pill">${g}</li>`).join("")}
+        </ul>
+      `;
+      chaptersContainer.appendChild(div);
+    });
+
+    chaptersContainer.addEventListener("click", (e) => {
+      if (e.target.classList.contains("goal-pill")) {
+        e.target.classList.toggle("picked");
+      }
+    });
+
+    // Hold-to-Pray mechanics (2.0 seconds)
+    const sealBtn = document.getElementById("seal-btn");
+    const sealCircle = document.getElementById("seal-progress");
+    const bookCard = document.getElementById("book-card");
+    const prayerPrompt = document.getElementById("prayer-prompt");
+    const prayerBlessing = document.getElementById("prayer-blessing");
+
+    const CIRCUMFERENCE = 276.46;
+    let holdRAF = null;
+    let holdStart = 0;
+    let prayerDone = false;
+    const HOLD_DURATION = 2000;
+
+    function startHold(e) {
+      if (prayerDone) return;
+      e.preventDefault();
+      sealBtn.classList.add("holding");
+      holdStart = performance.now();
+
+      function tick(now) {
+        const progress = Math.min(1, (now - holdStart) / HOLD_DURATION);
+        sealCircle.style.strokeDashoffset = CIRCUMFERENCE * (1 - progress);
+        if (progress >= 1) {
+          completePrayer();
+        } else {
+          holdRAF = requestAnimationFrame(tick);
+        }
+      }
+      holdRAF = requestAnimationFrame(tick);
+    }
+
+    function cancelHold() {
+      if (prayerDone) return;
+      sealBtn.classList.remove("holding");
+      if (holdRAF) cancelAnimationFrame(holdRAF);
+      sealCircle.style.strokeDashoffset = CIRCUMFERENCE;
+    }
+
+    function completePrayer() {
+      prayerDone = true;
+      sealBtn.classList.remove("holding");
+      sealCircle.style.strokeDashoffset = 0;
+      sealBtn.querySelector("span").textContent = "Sealed";
+      bookCard.classList.add("blessed");
+      prayerPrompt.textContent = "Prayer sealed for the year ahead.";
+      prayerBlessing.classList.add("shown");
+      targetWarmth = 1;
+      if (navigator.vibrate) navigator.vibrate([25, 40, 25]);
+    }
+
+    sealBtn.addEventListener("pointerdown", startHold);
+    window.addEventListener("pointerup", cancelHold);
+    window.addEventListener("pointercancel", cancelHold);
+
+    /* =======================================================
+       5. SCRATCH-OFF FOIL CARDS (iOS Touch-Safe Canvas)
+    ======================================================= */
+    const scratchStack = document.getElementById("scratch-stack");
+
+    CONFIG.scratchCards.forEach((card) => {
+      const shell = document.createElement("div");
+      shell.className = "scratch-shell";
+      shell.innerHTML = `
+        <div class="scratch-under">
+          <div>
+            <div class="pass-meta">
+              <span>${card.id}</span>
+              <span>VALID FOR YOU</span>
+            </div>
+            <h3 class="pass-title">${card.title}</h3>
+            <p class="pass-desc">${card.desc}</p>
+          </div>
+          <div class="pass-foot">
+            <span>${card.footerLeft}</span>
+            <span>${card.footerRight}</span>
+          </div>
+        </div>
+        <canvas class="scratch-canvas"></canvas>
+        <button class="reveal-fallback" type="button">peek</button>
+      `;
+      scratchStack.appendChild(shell);
+
+      const canvas = shell.querySelector(".scratch-canvas");
+      const ctx = canvas.getContext("2d", { willReadFrequently: true });
+      const fallbackBtn = shell.querySelector(".reveal-fallback");
+      let isDrawing = false;
+      let lastPt = null;
+      let strokeCount = 0;
+      let cleared = false;
+
+      function initFoil() {
+        const rect = shell.getBoundingClientRect();
+        const w = Math.max(260, rect.width);
+        const h = Math.max(174, rect.height);
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const grad = ctx.createLinearGradient(0, 0, w, h);
+        grad.addColorStop(0, card.foilPalette[0]);
+        grad.addColorStop(0.5, card.foilPalette[1]);
+        grad.addColorStop(1, card.foilPalette[2]);
+        ctx.globalCompositeOperation = "source-over";
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, w, h);
+
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.24)";
+        ctx.lineWidth = 1;
+        for (let i = -h; i < w + h; i += 14) {
+          ctx.beginPath();
+          ctx.moveTo(i, 0);
+          ctx.lineTo(i - h * 0.4, h);
+          ctx.stroke();
+        }
+
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.55)";
+        ctx.lineWidth = 1;
+        ctx.strokeRect(10, 10, w - 20, h - 20);
+
+        ctx.fillStyle = "rgba(36, 41, 33, 0.72)";
+        ctx.font = "500 11px 'Space Mono', monospace";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(card.foilLabel, w / 2, h / 2 - 8);
+        ctx.font = "italic 16px 'Cormorant Garamond', serif";
+        ctx.fillText("rub gently to uncover", w / 2, h / 2 + 14);
+      }
+
+      function getPoint(e) {
+        const rect = canvas.getBoundingClientRect();
+        return {
+          x: e.clientX - rect.left,
+          y: e.clientY - rect.top
+        };
+      }
+
+      function scratchTo(pt) {
+        ctx.globalCompositeOperation = "destination-out";
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+        ctx.lineWidth = 34;
+
+        ctx.beginPath();
+        if (lastPt) {
+          ctx.moveTo(lastPt.x, lastPt.y);
+          ctx.lineTo(pt.x, pt.y);
+        } else {
+          ctx.arc(pt.x, pt.y, 17, 0, Math.PI * 2);
+        }
+        ctx.stroke();
+        lastPt = pt;
+      }
+
+      function checkCleared() {
+        if (cleared) return;
+        const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+        let transparent = 0;
+        const step = 32;
+        const total = imgData.length / (4 * step);
+        for (let i = 3; i < imgData.length; i += 4 * step) {
+          if (imgData[i] < 40) transparent++;
+        }
+        if (transparent / total > 0.42) {
+          clearCard();
+        }
+      }
+
+      function clearCard() {
+        cleared = true;
+        shell.classList.add("cleared");
+        if (navigator.vibrate) navigator.vibrate(20);
+      }
+
+      canvas.addEventListener("pointerdown", (e) => {
+        if (cleared) return;
+        isDrawing = true;
+        canvas.setPointerCapture(e.pointerId);
+        lastPt = null;
+        scratchTo(getPoint(e));
+      });
+
+      canvas.addEventListener("pointermove", (e) => {
+        if (!isDrawing || cleared) return;
+        scratchTo(getPoint(e));
+        strokeCount++;
+        if (strokeCount % 12 === 0) checkCleared();
+      });
+
+      const endDraw = () => {
+        if (!isDrawing) return;
+        isDrawing = false;
+        lastPt = null;
+        checkCleared();
+      };
+
+      canvas.addEventListener("pointerup", endDraw);
+      canvas.addEventListener("pointercancel", endDraw);
+      fallbackBtn.addEventListener("click", clearCard);
+
+      requestAnimationFrame(() => setTimeout(initFoil, 120));
+    });
+  </script>
+</body>
+</html>
