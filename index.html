@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Parcel #06M — Six Months</title>
+  <title>USSS — Order #06M</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,400&family=Pinyon+Script&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
@@ -16,9 +16,9 @@
       --ink: #242921;
       --ink-soft: #5d6658;
       --ink-faint: #8f9888;
-      --blush: #eeb6be;
-      --marigold: #e7c66d;
-      --sage: #8da67e;
+      --blush: #e7a7b3;
+      --marigold: #e4be63;
+      --sage: #7f9872;
       --gold: #b89146;
       --border: rgba(36, 41, 33, 0.12);
       --shadow: 0 18px 50px rgba(45, 58, 39, 0.08);
@@ -56,31 +56,26 @@
       pointer-events: none;
     }
 
-    /* Subtle Cloud Lift Overlay */
     .cloud-veil {
       position: fixed;
       inset: 0;
-      background: radial-gradient(circle at 50% 40%, rgba(253, 251, 246, 0.96), rgba(246, 247, 241, 0.85));
+      background: radial-gradient(circle at 50% 40%, rgba(253, 251, 246, 0.96), rgba(246, 247, 241, 0.86));
       opacity: 0;
       pointer-events: none;
-      z-index: 30;
-      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 40;
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .cloud-veil.active {
-      opacity: 1;
-    }
+    .cloud-veil.active { opacity: 1; }
 
-    /* Layout Containers */
     main {
       position: relative;
       z-index: 2;
       width: 100%;
       max-width: 560px;
       margin: 0 auto;
-      padding: 20px 18px 96px;
+      padding: 20px 18px 104px;
     }
 
-    /* Typography Helpers */
     .serif { font-family: 'Cormorant Garamond', Georgia, serif; }
     .script { font-family: 'Pinyon Script', cursive; font-weight: 400; }
     .mono { font-family: 'Space Mono', monospace; }
@@ -100,29 +95,33 @@
     }
 
     /* ===========================
-       ACT 1: ONLINE PARCEL INTRO
+       SHARED OVERLAY CARD (LOCK + INTRO)
     =========================== */
-    #intro-screen {
+    .overlay-screen {
       position: fixed;
       inset: 0;
-      z-index: 20;
+      z-index: 25;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 22px;
-      transition: opacity 0.85s ease, transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity 0.8s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    #intro-screen.exiting {
+    .overlay-screen.hidden {
+      display: none;
+    }
+
+    .overlay-screen.exiting {
       opacity: 0;
-      transform: translateY(-48px) scale(0.98);
+      transform: translateY(-42px) scale(0.98);
       pointer-events: none;
     }
 
     .parcel-card {
       width: 100%;
       max-width: 410px;
-      background: rgba(253, 251, 246, 0.93);
+      background: rgba(253, 251, 246, 0.94);
       border: 1px solid var(--border);
       border-radius: 22px;
       padding: 28px 24px 24px;
@@ -154,6 +153,14 @@
       background: #edf3e6;
       color: #3f5835;
       margin-bottom: 16px;
+      user-select: none;
+      -webkit-user-select: none;
+      cursor: pointer;
+    }
+
+    .status-pill.locked-pill {
+      background: #f5efe0;
+      color: #7c6028;
     }
 
     .status-dot {
@@ -164,6 +171,10 @@
       animation: pulseDot 2s infinite;
     }
 
+    .locked-pill .status-dot {
+      background: var(--gold);
+    }
+
     @keyframes pulseDot {
       0%, 100% { transform: scale(1); opacity: 1; }
       50% { transform: scale(1.45); opacity: 0.55; }
@@ -171,7 +182,7 @@
 
     .parcel-title {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 32px;
+      font-size: 31px;
       line-height: 1.12;
       font-weight: 500;
       margin-bottom: 8px;
@@ -180,9 +191,53 @@
     .parcel-sub {
       font-size: 13.5px;
       color: var(--ink-soft);
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
 
+    /* Countdown Clock */
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 18px 0 16px;
+    }
+
+    .cd-unit {
+      background: var(--paper-warm);
+      border: 1px solid rgba(36, 41, 33, 0.09);
+      border-radius: 14px;
+      padding: 14px 8px 11px;
+      text-align: center;
+    }
+
+    .cd-num {
+      font-family: 'Space Mono', monospace;
+      font-size: 26px;
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--ink);
+    }
+
+    .cd-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+      margin-top: 5px;
+    }
+
+    .lock-note {
+      border-top: 1px dashed var(--border);
+      padding-top: 14px;
+      text-align: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 17px;
+      color: var(--ink-soft);
+    }
+
+    /* Intro Timeline */
     .timeline-box {
       border-top: 1px dashed var(--border);
       border-bottom: 1px dashed var(--border);
@@ -206,9 +261,6 @@
       margin-top: 5px;
       border-radius: 50%;
       border: 1.5px solid var(--sage);
-      background: var(--paper);
-    }
-    .tl-row.done .tl-node {
       background: var(--sage);
     }
 
@@ -235,12 +287,55 @@
       cursor: pointer;
       transition: transform 0.2s ease, background 0.25s ease;
     }
-    .btn-primary:active {
-      transform: scale(0.98);
+    .btn-primary:active { transform: scale(0.98); }
+
+    /* ===========================
+       FLOATING MINI AUDIO PILL
+    =========================== */
+    .floating-audio {
+      position: fixed;
+      right: 16px;
+      bottom: calc(16px + env(safe-area-inset-bottom));
+      z-index: 18;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 13px 8px 9px;
+      border-radius: 999px;
+      background: rgba(36, 41, 33, 0.92);
+      color: var(--paper);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 10px 26px rgba(36, 41, 33, 0.22);
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+    }
+    .floating-audio.visible { display: inline-flex; }
+
+    .eq-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 12px;
+    }
+    .eq-bars span {
+      width: 2.5px;
+      background: var(--marigold);
+      border-radius: 2px;
+      height: 4px;
+    }
+    .floating-audio.playing .eq-bars span:nth-child(1) { animation: eq 0.9s infinite ease-in-out; }
+    .floating-audio.playing .eq-bars span:nth-child(2) { animation: eq 0.65s infinite ease-in-out 0.15s; }
+    .floating-audio.playing .eq-bars span:nth-child(3) { animation: eq 0.8s infinite ease-in-out 0.3s; }
+
+    @keyframes eq {
+      0%, 100% { height: 3px; }
+      50% { height: 12px; }
     }
 
     /* ===========================
-       MAIN EXPERIENCE (POST-UNBOX)
+       MAIN EXPERIENCE
     =========================== */
     #experience {
       opacity: 0;
@@ -255,10 +350,9 @@
       pointer-events: auto;
     }
 
-    /* Hero Header */
     .hero {
       text-align: center;
-      padding: 44px 8px 34px;
+      padding: 44px 8px 30px;
     }
 
     .hero-script {
@@ -275,9 +369,8 @@
       color: var(--ink-soft);
     }
 
-    /* Section Spacing & Reveal */
     .section-block {
-      margin-top: 42px;
+      margin-top: 46px;
       opacity: 0;
       transform: translateY(24px);
       transition: opacity 0.8s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
@@ -301,7 +394,7 @@
     }
 
     /* ===========================
-       SECTION 1: HALF-YEAR RECEIPT
+       SECTION 1: FINAL RECEIPT
     =========================== */
     .receipt-wrap {
       max-width: 370px;
@@ -409,13 +502,167 @@
     }
 
     /* ===========================
-       SECTION 2: LOOK-FORWARD BOOK
+       SECTION 2: SONG PLAYER & LETTER
+    =========================== */
+    .soundtrack-card {
+      background: rgba(253, 251, 246, 0.94);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px 18px 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+      display: grid;
+      grid-template-columns: 58px 1fr;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .vinyl-disc {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: radial-gradient(circle at center, #f6e7c3 0 22%, #242921 23% 44%, #31382d 45% 47%, #242921 48% 72%, #353d30 73% 75%, #242921 76% 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      box-shadow: 0 6px 14px rgba(36, 41, 33, 0.18);
+      animation: spinDisc 9s linear infinite;
+      animation-play-state: paused;
+    }
+    .vinyl-disc.spinning { animation-play-state: running; }
+    .vinyl-disc::after {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--paper);
+    }
+
+    @keyframes spinDisc {
+      to { transform: rotate(360deg); }
+    }
+
+    .track-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .track-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 21px;
+      font-weight: 600;
+      line-height: 1.1;
+    }
+
+    .track-artist {
+      font-size: 12px;
+      color: var(--ink-soft);
+    }
+
+    .play-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: none;
+      background: var(--ink);
+      color: var(--paper);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.18s ease;
+    }
+    .play-btn:active { transform: scale(0.94); }
+
+    .scrubber-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Space Mono', monospace;
+      font-size: 9.5px;
+      color: var(--ink-faint);
+    }
+
+    .scrubber {
+      -webkit-appearance: none;
+      appearance: none;
+      flex: 1;
+      height: 3px;
+      border-radius: 99px;
+      background: rgba(36, 41, 33, 0.16);
+      outline: none;
+    }
+    .scrubber::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--ink);
+      cursor: pointer;
+    }
+
+    .audio-hint {
+      grid-column: 1 / -1;
+      font-family: 'Space Mono', monospace;
+      font-size: 9.5px;
+      color: var(--ink-faint);
+      display: none;
+    }
+    .audio-hint.show { display: block; }
+
+    /* Stationery Letter Card */
+    .letter-card {
+      background: rgba(253, 251, 246, 0.96);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 30px 24px 28px;
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+
+    .letter-salutation {
+      font-family: 'Pinyon Script', cursive;
+      font-size: 36px;
+      line-height: 1.1;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+
+    .letter-body {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 19.5px;
+      line-height: 1.65;
+      color: var(--ink);
+      display: grid;
+      gap: 14px;
+    }
+
+    .letter-sign {
+      margin-top: 22px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 18px;
+      color: var(--ink-soft);
+    }
+
+    /* ===========================
+       SECTION 3: LOOK-FORWARD BOOK + VECTORS
     =========================== */
     .book-card {
       background: rgba(253, 251, 246, 0.94);
       border: 1px solid var(--border);
       border-radius: 22px;
-      padding: 28px 22px 30px;
+      padding: 28px 20px 30px;
       box-shadow: var(--shadow);
       position: relative;
       overflow: hidden;
@@ -433,13 +680,57 @@
       line-height: 1.5;
       color: var(--ink);
       text-align: center;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
       padding: 0 6px;
     }
 
-    .chapter-block {
-      margin-bottom: 22px;
+    /* Custom Vector Vignette Grid (From Pinterest + Written Goals) */
+    .vector-gallery {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 26px;
     }
+
+    .vector-tile {
+      background: var(--paper-warm);
+      border: 1px solid rgba(36, 41, 33, 0.08);
+      border-radius: 16px;
+      padding: 14px 10px 12px;
+      text-align: center;
+      transition: transform 0.25s ease, border-color 0.35s ease;
+    }
+
+    .vector-tile:hover {
+      transform: translateY(-2px);
+      border-color: rgba(184, 145, 70, 0.4);
+    }
+
+    .vector-tile svg {
+      width: 86px;
+      height: 68px;
+      display: block;
+      margin: 0 auto 8px;
+    }
+
+    .vector-caption {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 15.5px;
+      font-style: italic;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .vector-sub {
+      font-family: 'Space Mono', monospace;
+      font-size: 8.5px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+      margin-top: 3px;
+    }
+
+    .chapter-block { margin-bottom: 22px; }
 
     .chapter-label {
       font-family: 'Space Mono', monospace;
@@ -477,7 +768,7 @@
       border: 1px solid rgba(36, 41, 33, 0.09);
       color: var(--ink);
       cursor: pointer;
-      transition: transform 0.25s ease, background 0.4s ease, border-color 0.4s ease, color 0.4s ease;
+      transition: transform 0.25s ease, background 0.4s ease, border-color 0.4s ease;
       user-select: none;
     }
 
@@ -587,9 +878,7 @@
       transition: transform 0.25s ease;
     }
 
-    .seal-btn.holding .seal-core {
-      transform: scale(0.93);
-    }
+    .seal-btn.holding .seal-core { transform: scale(0.93); }
 
     .seal-core span {
       font-family: 'Space Mono', monospace;
@@ -617,7 +906,7 @@
     }
 
     /* ===========================
-       SECTION 3: SCRATCH-OFF CARDS
+       SECTION 4: SCRATCH-OFF CARDS
     =========================== */
     .scratch-stack {
       display: grid;
@@ -718,10 +1007,10 @@
     }
 
     /* ===========================
-       SECTION 4: MONTH 12 CLIFFHANGER
+       SECTION 5: MONTH 12 CLIFFHANGER
     =========================== */
     .cliffhanger-card {
-      background: rgba(253, 251, 246, 0.9);
+      background: rgba(253, 251, 246, 0.92);
       border: 1px solid var(--border);
       border-radius: 24px;
       padding: 36px 24px 32px;
@@ -774,7 +1063,7 @@
 
     .back-meadow {
       display: inline-block;
-      margin-top: 38px;
+      margin-top: 34px;
       font-family: 'Cormorant Garamond', serif;
       font-style: italic;
       font-size: 18px;
@@ -790,8 +1079,41 @@
   <canvas id="meadow-canvas" aria-hidden="true"></canvas>
   <div class="cloud-veil" id="cloud-veil"></div>
 
+  <!-- MIDNIGHT LOCK SCREEN (Unlocks 12:00 AM IST • 23/12/2026) -->
+  <section id="lock-screen" class="overlay-screen hidden" aria-label="Locked Until Midnight">
+    <div class="parcel-card">
+      <div class="status-pill locked-pill" id="lock-order-pill" title="Order #06M">
+        <span class="status-dot"></span>
+        <span>Out for Midnight Delivery • Order #06M</span>
+      </div>
+      <h1 class="parcel-title">Almost at your doorstep.</h1>
+      <p class="parcel-sub">
+        Your 6-month parcel is sealed until the clock strikes twelve. Come back at midnight to unbox everything inside.
+      </p>
+
+      <div class="countdown-grid" aria-live="polite">
+        <div class="cd-unit">
+          <div class="cd-num" id="cd-h">00</div>
+          <div class="cd-label">Hours</div>
+        </div>
+        <div class="cd-unit">
+          <div class="cd-num" id="cd-m">00</div>
+          <div class="cd-label">Mins</div>
+        </div>
+        <div class="cd-unit">
+          <div class="cd-num" id="cd-s">00</div>
+          <div class="cd-label">Secs</div>
+        </div>
+      </div>
+
+      <div class="lock-note">
+        Unlocks automatically at 12:00 AM • 23.12.2026
+      </div>
+    </div>
+  </section>
+
   <!-- ACT 1: ONLINE DELIVERY UNBOXING -->
-  <section id="intro-screen" aria-label="Delivery Arrival">
+  <section id="intro-screen" class="overlay-screen hidden" aria-label="Delivery Arrival">
     <div class="parcel-card">
       <div class="status-pill">
         <span class="status-dot"></span>
@@ -803,7 +1125,7 @@
       </p>
 
       <div class="timeline-box">
-        <div class="tl-row done">
+        <div class="tl-row">
           <span class="tl-node"></span>
           <div>
             <span class="tl-label">Order Placed Online</span>
@@ -811,7 +1133,7 @@
           </div>
           <span class="tl-time">DAY 00</span>
         </div>
-        <div class="tl-row done">
+        <div class="tl-row">
           <span class="tl-node"></span>
           <div>
             <span class="tl-label">In Transit &amp; Processing</span>
@@ -819,7 +1141,7 @@
           </div>
           <span class="tl-time">1 YR 3 MOS</span>
         </div>
-        <div class="tl-row done">
+        <div class="tl-row">
           <span class="tl-node"></span>
           <div>
             <span class="tl-label">First In-Person Checkpoint</span>
@@ -827,7 +1149,7 @@
           </div>
           <span class="tl-time">+1.5 MOS</span>
         </div>
-        <div class="tl-row done">
+        <div class="tl-row">
           <span class="tl-node"></span>
           <div>
             <span class="tl-label">Delivered to You</span>
@@ -841,15 +1163,21 @@
     </div>
   </section>
 
+  <!-- FLOATING MINI AUDIO CONTROL -->
+  <button class="floating-audio" id="floating-audio" type="button" aria-label="Toggle music">
+    <span class="eq-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+    <span id="floating-audio-label">PLAYING</span>
+  </button>
+
   <!-- MAIN EXPERIENCE -->
   <main id="experience">
     <header class="hero" id="top">
       <div class="eyebrow">USSS • Est. June 2026</div>
       <h1 class="hero-script script" id="kinetic-hero">Six Months of Us</h1>
-      <p class="hero-sub">A receipt, a look-forward book, and three little promises.</p>
+      <p class="hero-sub">A receipt, a letter, a look-forward book, and three little promises.</p>
     </header>
 
-    <!-- SECTION 1: HALF-YEAR RECEIPT (SYNCED TO CONFIRMED PRINT) -->
+    <!-- SECTION 1: FINAL RECEIPT (SYNCED 1:1) -->
     <section class="section-block">
       <div class="section-head">
         <div class="eyebrow">01 / Delivery Slip</div>
@@ -874,9 +1202,8 @@
 
           <hr class="rcpt-divider" />
 
-          <div class="rcpt-row"><span>1x [GIFT]</span><span>IN HAND</span></div>
-          <div class="rcpt-row"><span>1x [WEBSITE]</span><span>UNBOXED</span></div>
-          <div class="rcpt-row"><span>3x SCRATCH CARDS</span><span>BELOW</span></div>
+          <div class="rcpt-row"><span>1x KITTY G.</span><span>IN HAND</span></div>
+          <div class="rcpt-row"><span>1x DIGITAL SURPRISE</span><span>UNBOXED</span></div>
           <div class="rcpt-row"><span>∞ FUTURE MEMORIES</span><span>PENDING</span></div>
 
           <hr class="rcpt-divider" />
@@ -899,17 +1226,190 @@
       </div>
     </section>
 
-    <!-- SECTION 2: THE LOOK-FORWARD BOOK -->
+    <!-- SECTION 2: SOUNDTRACK & PERSONAL LETTER -->
     <section class="section-block">
       <div class="section-head">
-        <div class="eyebrow">02 / The Look-Forward Book</div>
+        <div class="eyebrow">02 / Press Play &amp; Read</div>
+        <h2 class="section-title">A Note for Half a Year</h2>
+      </div>
+
+      <!-- Song Player (Wired to CONFIG.audio.src) -->
+      <div class="soundtrack-card">
+        <div class="vinyl-disc" id="vinyl-disc" aria-hidden="true"></div>
+        <div>
+          <div class="track-meta">
+            <div>
+              <div class="track-title" id="track-title">Our Song</div>
+              <div class="track-artist" id="track-artist">Press play while you read</div>
+            </div>
+            <button class="play-btn" id="play-btn" type="button" aria-label="Play song">
+              <svg id="icon-play" width="14" height="14" viewBox="0 0 16 16" fill="currentColor">
+                <polygon points="4,2 14,8 4,14"></polygon>
+              </svg>
+              <svg id="icon-pause" width="14" height="14" viewBox="0 0 16 16" fill="currentColor" style="display:none;">
+                <rect x="3" y="2" width="3.5" height="12" rx="1"></rect>
+                <rect x="9.5" y="2" width="3.5" height="12" rx="1"></rect>
+              </svg>
+            </button>
+          </div>
+          <div class="scrubber-wrap">
+            <span id="time-cur">0:00</span>
+            <input type="range" class="scrubber" id="scrubber" min="0" max="100" value="0" step="0.1" aria-label="Seek audio" />
+            <span id="time-dur">0:00</span>
+          </div>
+        </div>
+        <div class="audio-hint" id="audio-hint">Place your audio file (song.mp3) in the same folder as index.html.</div>
+        <audio id="bg-audio" preload="metadata" loop></audio>
+      </div>
+
+      <!-- Personal Letter -->
+      <article class="letter-card">
+        <div class="letter-salutation" id="letter-salutation"></div>
+        <div class="letter-body" id="letter-body"></div>
+        <div class="letter-sign">
+          <span id="letter-date">23 December 2026</span>
+          <span id="letter-signoff"></span>
+        </div>
+      </article>
+    </section>
+
+    <!-- SECTION 3: THE LOOK-FORWARD BOOK + BESPOKE VECTORS -->
+    <section class="section-block">
+      <div class="section-head">
+        <div class="eyebrow">03 / The Look-Forward Book</div>
         <h2 class="section-title">Everything We’re Waiting For</h2>
       </div>
 
       <div class="book-card" id="book-card">
         <p class="book-intro">
-          Every line we wrote down together—kept in one place so we can look forward to checking them off one by one this year.
+          Every line we wrote down together—drawn into little snapshots of the year ahead so we can check them off one by one.
         </p>
+
+        <!-- Custom Editorial Vectors (From Written Goals + Pinterest Visual Board) -->
+        <div class="vector-gallery" aria-label="Illustrated couple goals">
+
+          <!-- Vector 1: Two Controllers (White & Blush-Red DualSense) -->
+          <div class="vector-tile">
+            <svg viewBox="0 0 110 80" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <ellipse cx="55" cy="64" rx="40" ry="7" fill="#e9f0df"/>
+              <!-- Back Controller (Blush Red) -->
+              <path d="M24 38 C22 28 31 24 41 26 L58 26 C68 24 77 28 75 38 L78 52 C79 58 72 60 68 55 L62 46 L37 46 L31 55 C27 60 20 58 21 52 Z" fill="#f3c4cd" stroke="#242921" stroke-width="1.5"/>
+              <!-- Front Controller (Cream White) -->
+              <path d="M35 45 C33 35 42 31 52 33 L69 33 C79 31 88 35 86 45 L89 58 C90 64 83 66 79 61 L73 52 L48 52 L42 61 C38 66 31 64 32 58 Z" fill="#fdfbf6" stroke="#242921" stroke-width="1.6"/>
+              <path d="M46 43 H52 M49 40 V46" stroke="#242921" stroke-width="1.4"/>
+              <circle cx="72" cy="40" r="1.4" fill="#242921"/>
+              <circle cx="76" cy="43" r="1.4" fill="#242921"/>
+              <circle cx="72" cy="46" r="1.4" fill="#242921"/>
+              <circle cx="68" cy="43" r="1.4" fill="#242921"/>
+              <circle cx="56" cy="47" r="2.6" stroke="#242921" stroke-width="1.3"/>
+              <circle cx="65" cy="47" r="2.6" stroke="#242921" stroke-width="1.3"/>
+            </svg>
+            <div class="vector-caption">Co-op nights</div>
+            <div class="vector-sub">Playing games together</div>
+          </div>
+
+          <!-- Vector 2: Mandir Arch & Diya (Spiritual / Ekadashi) -->
+          <div class="vector-tile">
+            <svg viewBox="0 0 110 80" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="55" cy="36" r="26" fill="#f8ecd1"/>
+              <!-- Temple Shikhar / Arch -->
+              <path d="M55 12 L55 18 M50 18 Q55 14 60 18" stroke="#b89146" stroke-width="1.5"/>
+              <path d="M32 64 V39 C32 27 42 22 55 18 C68 22 78 27 78 39 V64" fill="#fdfbf6" stroke="#242921" stroke-width="1.6"/>
+              <path d="M40 64 V43 C40 34 47 30 55 27 C63 30 70 34 70 43 V64" stroke="#7f9872" stroke-width="1.3"/>
+              <!-- Hanging Bell -->
+              <path d="M55 27 V36 M51 41 C51 37 59 37 59 41 Z" fill="#e4be63" stroke="#242921" stroke-width="1.3"/>
+              <!-- Diya Flame -->
+              <path d="M48 59 C48 63 62 63 62 59 Z" fill="#e7a7b3" stroke="#242921" stroke-width="1.3"/>
+              <path d="M55 57 C52 53 54 49 55 47 C56 49 58 53 55 57 Z" fill="#e4be63" stroke="#b89146" stroke-width="1.2"/>
+              <line x1="25" y1="64" x2="85" y2="64" stroke="#242921" stroke-width="1.5"/>
+            </svg>
+            <div class="vector-caption">Mandir &amp; peace</div>
+            <div class="vector-sub">Spiritual • Ekadashi</div>
+          </div>
+
+          <!-- Vector 3: Night Football Pitch & Workout -->
+          <div class="vector-tile">
+            <svg viewBox="0 0 110 80" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="16" y="48" width="78" height="18" rx="4" fill="#dde8d1"/>
+              <!-- Stadium Floodlight Glow -->
+              <circle cx="30" cy="18" r="7" fill="#f7e3a8"/>
+              <circle cx="80" cy="18" r="7" fill="#f7e3a8"/>
+              <path d="M30 22 V48 M80 22 V48" stroke="#5d6658" stroke-width="1.3"/>
+              <!-- Goalpost -->
+              <path d="M36 56 V34 H74 V56" stroke="#242921" stroke-width="1.7"/>
+              <path d="M44 34 V56 M52 34 V56 M60 34 V56 M68 34 V56 M36 42 H74 M36 49 H74" stroke="rgba(36,41,33,0.22)" stroke-width="0.9"/>
+              <!-- Football + Mini Dumbbell -->
+              <circle cx="48" cy="59" r="6" fill="#fdfbf6" stroke="#242921" stroke-width="1.5"/>
+              <polygon points="48,55 51,57.5 50,61 46,61 45,57.5" fill="#242921"/>
+              <path d="M65 59 H77 M63 55 V63 M66 56 V62 M76 56 V62 M79 55 V63" stroke="#242921" stroke-width="1.6"/>
+            </svg>
+            <div class="vector-caption">Pitch &amp; gym runs</div>
+            <div class="vector-sub">Workout together</div>
+          </div>
+
+          <!-- Vector 4: Matching Dice & Photo Locket Keychain -->
+          <div class="vector-tile">
+            <svg viewBox="0 0 110 80" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="55" cy="40" r="25" fill="#f7e6ea"/>
+              <!-- Keyring -->
+              <circle cx="55" cy="22" r="9" stroke="#242921" stroke-width="1.7"/>
+              <circle cx="55" cy="22" r="6" stroke="#b89146" stroke-width="1"/>
+              <!-- Dice Charm -->
+              <path d="M48 29 L38 38" stroke="#242921" stroke-width="1.4"/>
+              <rect x="26" y="38" width="19" height="19" rx="4" transform="rotate(-10 35 47)" fill="#242921"/>
+              <circle cx="32" cy="44" r="1.4" fill="#fdfbf6"/>
+              <circle cx="38" cy="49" r="1.4" fill="#fdfbf6"/>
+              <circle cx="35" cy="47" r="1.4" fill="#fdfbf6"/>
+              <!-- Mini Photo Frame Keychain -->
+              <path d="M61 29 L68 37" stroke="#242921" stroke-width="1.4"/>
+              <rect x="57" y="36" width="24" height="27" rx="3" transform="rotate(8 69 49)" fill="#fdfbf6" stroke="#242921" stroke-width="1.6"/>
+              <rect x="61" y="40" width="16" height="15" rx="1.5" transform="rotate(8 69 47)" fill="#e7a7b3" opacity="0.55"/>
+              <path d="M69 50 C66 47 64 49 69 53 C74 49 72 47 69 50 Z" fill="#242921"/>
+            </svg>
+            <div class="vector-caption">Matching keepsakes</div>
+            <div class="vector-sub">Matching things • Photos</div>
+          </div>
+
+          <!-- Vector 5: Ferris Wheel & Bouquet (Fair + 10+ Dates) -->
+          <div class="vector-tile">
+            <svg viewBox="0 0 110 80" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <!-- Ferris Wheel -->
+              <circle cx="42" cy="36" r="19" stroke="#242921" stroke-width="1.5" fill="#fdfbf6"/>
+              <circle cx="42" cy="36" r="11" stroke="#e4be63" stroke-width="1.1"/>
+              <path d="M42 17 V55 M23 36 H61 M29 23 L55 49 M55 23 L29 49" stroke="rgba(36,41,33,0.28)" stroke-width="1"/>
+              <path d="M32 65 L42 36 L52 65 M27 65 H57" stroke="#242921" stroke-width="1.6"/>
+              <!-- Little Bouquet -->
+              <path d="M76 64 L68 42 L86 42 Z" fill="#f3e6cc" stroke="#242921" stroke-width="1.4"/>
+              <circle cx="73" cy="38" r="5" fill="#e7a7b3" stroke="#242921" stroke-width="1.2"/>
+              <circle cx="81" cy="37" r="5" fill="#f4cad3" stroke="#242921" stroke-width="1.2"/>
+              <circle cx="77" cy="33" r="4.5" fill="#e4be63" stroke="#242921" stroke-width="1.2"/>
+            </svg>
+            <div class="vector-caption">Fairs &amp; flower dates</div>
+            <div class="vector-sub">10+ dates • Romcoms</div>
+          </div>
+
+          <!-- Vector 6: Polaroid Collage & Floating Petals (Trips + Memories) -->
+          <div class="vector-tile">
+            <svg viewBox="0 0 110 80" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <!-- Water ripples -->
+              <path d="M18 62 Q35 58 55 62 T92 62" stroke="#7f9872" stroke-width="1.2" opacity="0.6"/>
+              <path d="M26 68 Q45 65 65 68 T88 68" stroke="#7f9872" stroke-width="1" opacity="0.45"/>
+              <!-- Back Polaroid -->
+              <rect x="26" y="18" width="32" height="38" rx="3" transform="rotate(-10 42 37)" fill="#f3ebd8" stroke="#242921" stroke-width="1.4"/>
+              <!-- Front Polaroid -->
+              <rect x="48" y="16" width="34" height="40" rx="3" transform="rotate(7 65 36)" fill="#fdfbf6" stroke="#242921" stroke-width="1.6"/>
+              <rect x="53" y="21" width="24" height="22" rx="1.5" transform="rotate(7 65 32)" fill="#dfe9d1" stroke="#242921" stroke-width="1"/>
+              <circle cx="69" cy="27" r="3" fill="#e4be63"/>
+              <path d="M53 40 L60 33 L67 39 L71 35 L76 41" stroke="#5d6658" stroke-width="1.2"/>
+              <!-- Floating Petals -->
+              <ellipse cx="30" cy="60" rx="4" ry="2" transform="rotate(-18 30 60)" fill="#e7a7b3"/>
+              <ellipse cx="82" cy="59" rx="3.5" ry="1.8" transform="rotate(20 82 59)" fill="#e7a7b3"/>
+            </svg>
+            <div class="vector-caption">Trips &amp; polaroids</div>
+            <div class="vector-sub">Endless memories</div>
+          </div>
+
+        </div>
 
         <div id="chapters-container"></div>
 
@@ -942,10 +1442,10 @@
       </div>
     </section>
 
-    <!-- SECTION 3: SCRATCH-OFF DO-ANYTHING CARDS -->
+    <!-- SECTION 4: SCRATCH-OFF DO-ANYTHING CARDS -->
     <section class="section-block">
       <div class="section-head">
-        <div class="eyebrow">03 / Scratch-Off Passes</div>
+        <div class="eyebrow">04 / Scratch-Off Passes</div>
         <h2 class="section-title">Three "Do Anything" Cards</h2>
         <p style="font-size: 13.5px; color: var(--ink-soft); margin-top: 6px;">
           Rub the foil with your finger to uncover your passes.
@@ -955,9 +1455,9 @@
       <div class="scratch-stack" id="scratch-stack"></div>
     </section>
 
-    <!-- SECTION 4: VAGUE MONTH 12 CLIFFHANGER -->
+    <!-- SECTION 5: VAGUE MONTH 12 CLIFFHANGER -->
     <section class="section-block cliffhanger-card" id="cliffhanger">
-      <div class="eyebrow">04 / Hidden Item • ETA: ‘27</div>
+      <div class="eyebrow">05 / Hidden Item • ETA: ‘27</div>
 
       <svg class="halo-svg" viewBox="0 0 100 100" aria-hidden="true">
         <circle class="halo-inner" cx="50" cy="50" r="30"></circle>
@@ -975,9 +1475,28 @@
 
   <script>
     /* =======================================================
-       EASY EDIT CONFIG — Tweak goals or scratch cards anytime
+       CONFIG — Drop your letter & song details here anytime
     ======================================================= */
     const CONFIG = {
+      // Unlocks 12:00 AM IST on 23 December 2026
+      unlockTimeISO: "2026-12-23T00:00:00+05:30",
+
+      audio: {
+        src: "song.mp3",
+        title: "Our Song",
+        artist: "Press play while you read"
+      },
+
+      letter: {
+        salutation: "My dearest,",
+        paragraphs: [
+          "Your letter goes right here—send it over whenever you're done writing and I'll drop the whole thing in cleanly.",
+          "Every paragraph will sit on this warm editorial stationery right underneath your song."
+        ],
+        date: "23.12.2026",
+        signoff: "Forever yours"
+      },
+
       chapters: [
         {
           title: "I. Languages & Little Rituals",
@@ -1018,6 +1537,7 @@
           ]
         }
       ],
+
       scratchCards: [
         {
           id: "PASS 01 / 03",
@@ -1050,7 +1570,7 @@
     };
 
     /* =======================================================
-       1. GENERATIVE PASTEL MEADOW (katiasmet.com inspired)
+       1. GENERATIVE PASTEL MEADOW
     ======================================================= */
     const meadowCanvas = document.getElementById("meadow-canvas");
     const mCtx = meadowCanvas.getContext("2d");
@@ -1212,11 +1732,99 @@
     requestAnimationFrame(animateMeadow);
 
     /* =======================================================
-       2. KINETIC SCRIPT TITLE (Leans slightly with pointer)
+       2. MIDNIGHT LOCK GATE (12:00 AM IST • 23/12/2026)
+    ======================================================= */
+    const lockScreen = document.getElementById("lock-screen");
+    const introScreen = document.getElementById("intro-screen");
+    const experience = document.getElementById("experience");
+    const cloudVeil = document.getElementById("cloud-veil");
+
+    const unlockTarget = Date.parse(CONFIG.unlockTimeISO);
+    const urlPreview = new URLSearchParams(window.location.search).get("preview") === "1";
+    let countdownTimer = null;
+
+    function showIntroScreen() {
+      if (countdownTimer) clearInterval(countdownTimer);
+      if (!lockScreen.classList.contains("hidden")) {
+        lockScreen.classList.add("exiting");
+        setTimeout(() => {
+          lockScreen.classList.add("hidden");
+          introScreen.classList.remove("hidden");
+        }, 550);
+      } else {
+        introScreen.classList.remove("hidden");
+      }
+    }
+
+    function updateCountdown() {
+      const diff = unlockTarget - Date.now();
+      if (diff <= 0) {
+        showIntroScreen();
+        return;
+      }
+      const totalSec = Math.floor(diff / 1000);
+      const hrs = Math.floor(totalSec / 3600);
+      const mins = Math.floor((totalSec % 3600) / 60);
+      const secs = totalSec % 60;
+
+      document.getElementById("cd-h").textContent = String(hrs).padStart(2, "0");
+      document.getElementById("cd-m").textContent = String(mins).padStart(2, "0");
+      document.getElementById("cd-s").textContent = String(secs).padStart(2, "0");
+    }
+
+    if (urlPreview || Date.now() >= unlockTarget) {
+      introScreen.classList.remove("hidden");
+    } else {
+      lockScreen.classList.remove("hidden");
+      updateCountdown();
+      countdownTimer = setInterval(updateCountdown, 1000);
+    }
+
+    // Secret 5-tap preview bypass on the ORDER #06M badge
+    let secretTaps = 0;
+    let tapResetTimer = null;
+    document.getElementById("lock-order-pill").addEventListener("click", () => {
+      secretTaps++;
+      clearTimeout(tapResetTimer);
+      tapResetTimer = setTimeout(() => { secretTaps = 0; }, 1800);
+      if (secretTaps >= 5) {
+        secretTaps = 0;
+        showIntroScreen();
+      }
+    });
+
+    /* =======================================================
+       3. ACT 1 -> MAIN EXPERIENCE TRANSITION
+    ======================================================= */
+    let scratchInitCallbacks = [];
+
+    document.getElementById("open-parcel-btn").addEventListener("click", () => {
+      cloudVeil.classList.add("active");
+      introScreen.classList.add("exiting");
+      setTimeout(() => {
+        introScreen.classList.add("hidden");
+        experience.classList.add("revealed");
+        cloudVeil.classList.remove("active");
+        observeSections();
+        scratchInitCallbacks.forEach(fn => fn());
+      }, 620);
+    });
+
+    function observeSections() {
+      const blocks = document.querySelectorAll(".section-block");
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) entry.target.classList.add("in-view");
+        });
+      }, { threshold: 0.12 });
+      blocks.forEach((b) => io.observe(b));
+    }
+
+    /* =======================================================
+       4. KINETIC SCRIPT TITLE
     ======================================================= */
     const heroEl = document.getElementById("kinetic-hero");
-    const heroText = heroEl.textContent;
-    heroEl.innerHTML = heroText.split("").map(ch =>
+    heroEl.innerHTML = heroEl.textContent.split("").map(ch =>
       ch === " " ? " " : `<span class="kinetic-word">${ch}</span>`
     ).join("");
 
@@ -1228,10 +1836,8 @@
         const dy = e.clientY - (rect.top + rect.height / 2);
         const dist = Math.hypot(dx, dy);
         if (dist < 130) {
-          const force = (1 - dist / 130);
-          const tilt = (dx > 0 ? -1 : 1) * force * 14;
-          const shiftY = -force * 6;
-          span.style.transform = `translateY(${shiftY}px) rotate(${tilt}deg)`;
+          const force = 1 - dist / 130;
+          span.style.transform = `translateY(${-force * 6}px) rotate(${(dx > 0 ? -1 : 1) * force * 14}deg)`;
         } else {
           span.style.transform = "";
         }
@@ -1239,37 +1845,91 @@
     }, { passive: true });
 
     /* =======================================================
-       3. ACT 1 -> MAIN EXPERIENCE TRANSITION
+       5. LETTER & SOUNDTRACK PLAYER
     ======================================================= */
-    const introScreen = document.getElementById("intro-screen");
-    const experience = document.getElementById("experience");
-    const cloudVeil = document.getElementById("cloud-veil");
-
-    document.getElementById("open-parcel-btn").addEventListener("click", () => {
-      cloudVeil.classList.add("active");
-      introScreen.classList.add("exiting");
-      setTimeout(() => {
-        introScreen.style.display = "none";
-        experience.classList.add("revealed");
-        cloudVeil.classList.remove("active");
-        observeSections();
-      }, 620);
+    document.getElementById("letter-salutation").textContent = CONFIG.letter.salutation;
+    document.getElementById("letter-date").textContent = CONFIG.letter.date;
+    document.getElementById("letter-signoff").textContent = CONFIG.letter.signoff;
+    const letterBody = document.getElementById("letter-body");
+    CONFIG.letter.paragraphs.forEach((text) => {
+      const p = document.createElement("p");
+      p.textContent = text;
+      letterBody.appendChild(p);
     });
 
-    function observeSections() {
-      const blocks = document.querySelectorAll(".section-block");
-      const io = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("in-view");
-          }
-        });
-      }, { threshold: 0.14 });
-      blocks.forEach((b) => io.observe(b));
+    const audio = document.getElementById("bg-audio");
+    const playBtn = document.getElementById("play-btn");
+    const iconPlay = document.getElementById("icon-play");
+    const iconPause = document.getElementById("icon-pause");
+    const vinylDisc = document.getElementById("vinyl-disc");
+    const scrubber = document.getElementById("scrubber");
+    const timeCur = document.getElementById("time-cur");
+    const timeDur = document.getElementById("time-dur");
+    const audioHint = document.getElementById("audio-hint");
+    const floatingAudio = document.getElementById("floating-audio");
+    const floatingLabel = document.getElementById("floating-audio-label");
+
+    document.getElementById("track-title").textContent = CONFIG.audio.title;
+    document.getElementById("track-artist").textContent = CONFIG.audio.artist;
+    if (CONFIG.audio.src) audio.src = CONFIG.audio.src;
+
+    function fmtTime(sec) {
+      if (!isFinite(sec) || sec < 0) return "0:00";
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${m}:${String(s).padStart(2, "0")}`;
     }
 
+    function setPlayingUI(isPlaying) {
+      iconPlay.style.display = isPlaying ? "none" : "block";
+      iconPause.style.display = isPlaying ? "block" : "none";
+      vinylDisc.classList.toggle("spinning", isPlaying);
+      floatingAudio.classList.toggle("playing", isPlaying);
+      floatingLabel.textContent = isPlaying ? "PLAYING" : "PAUSED";
+    }
+
+    async function toggleAudio() {
+      if (!audio.src) {
+        audioHint.classList.add("show");
+        return;
+      }
+      if (audio.paused) {
+        try {
+          await audio.play();
+          audioHint.classList.remove("show");
+          floatingAudio.classList.add("visible");
+          setPlayingUI(true);
+        } catch {
+          audioHint.classList.add("show");
+        }
+      } else {
+        audio.pause();
+        setPlayingUI(false);
+      }
+    }
+
+    playBtn.addEventListener("click", toggleAudio);
+    floatingAudio.addEventListener("click", toggleAudio);
+
+    audio.addEventListener("loadedmetadata", () => {
+      timeDur.textContent = fmtTime(audio.duration);
+    });
+
+    audio.addEventListener("timeupdate", () => {
+      if (audio.duration) {
+        scrubber.value = (audio.currentTime / audio.duration) * 100;
+        timeCur.textContent = fmtTime(audio.currentTime);
+      }
+    });
+
+    scrubber.addEventListener("input", () => {
+      if (audio.duration) {
+        audio.currentTime = (scrubber.value / 100) * audio.duration;
+      }
+    });
+
     /* =======================================================
-       4. RENDER LOOK-FORWARD BOOK & HOLD-TO-PRAY SEAL
+       6. LOOK-FORWARD BOOK & HOLD-TO-PRAY SEAL
     ======================================================= */
     const chaptersContainer = document.getElementById("chapters-container");
     CONFIG.chapters.forEach((chItem) => {
@@ -1290,7 +1950,6 @@
       }
     });
 
-    // Hold-to-Pray mechanics (2.0 seconds)
     const sealBtn = document.getElementById("seal-btn");
     const sealCircle = document.getElementById("seal-progress");
     const bookCard = document.getElementById("book-card");
@@ -1345,7 +2004,7 @@
     window.addEventListener("pointercancel", cancelHold);
 
     /* =======================================================
-       5. SCRATCH-OFF FOIL CARDS (iOS Touch-Safe Canvas)
+       7. SCRATCH-OFF FOIL CARDS (iOS Touch-Safe)
     ======================================================= */
     const scratchStack = document.getElementById("scratch-stack");
 
@@ -1381,6 +2040,7 @@
       let cleared = false;
 
       function initFoil() {
+        if (cleared) return;
         const rect = shell.getBoundingClientRect();
         const w = Math.max(260, rect.width);
         const h = Math.max(174, rect.height);
@@ -1420,12 +2080,11 @@
         ctx.fillText("rub gently to uncover", w / 2, h / 2 + 14);
       }
 
+      scratchInitCallbacks.push(initFoil);
+
       function getPoint(e) {
         const rect = canvas.getBoundingClientRect();
-        return {
-          x: e.clientX - rect.left,
-          y: e.clientY - rect.top
-        };
+        return { x: e.clientX - rect.left, y: e.clientY - rect.top };
       }
 
       function scratchTo(pt) {
@@ -1454,9 +2113,7 @@
         for (let i = 3; i < imgData.length; i += 4 * step) {
           if (imgData[i] < 40) transparent++;
         }
-        if (transparent / total > 0.42) {
-          clearCard();
-        }
+        if (transparent / total > 0.42) clearCard();
       }
 
       function clearCard() {
@@ -1491,7 +2148,7 @@
       canvas.addEventListener("pointercancel", endDraw);
       fallbackBtn.addEventListener("click", clearCard);
 
-      requestAnimationFrame(() => setTimeout(initFoil, 120));
+      requestAnimationFrame(() => setTimeout(initFoil, 140));
     });
   </script>
 </body>
